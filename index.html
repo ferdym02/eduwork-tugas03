@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Biodata - Bootstrap</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-green: #0f9d58;
+        --primary-green-light: #16c172;
+      }
+
+      /* NAVBAR */
+      .custom-navbar {
+        background: linear-gradient(
+          90deg,
+          var(--primary-green),
+          var(--primary-green-light)
+        );
+      }
+
+      /* CUSTOM MODAL HEADER */
+      .custom-header {
+        background: linear-gradient(
+          90deg,
+          var(--primary-green),
+          var(--primary-green-light)
+        );
+        color: white;
+      }
+
+      /* TEXT COLOR */
+      .text-green {
+        color: var(--primary-green);
+      }
+
+      /* BUTTON SOLID */
+      .btn-green {
+        background: var(--primary-green);
+        color: white;
+        border: none;
+      }
+      .btn-green:hover {
+        background: var(--primary-green-light);
+        color: white;
+      }
+
+      /* BUTTON OUTLINE */
+      .btn-outline-green {
+        border: 2px solid var(--primary-green);
+        color: var(--primary-green);
+        background: transparent;
+      }
+      .btn-outline-green:hover {
+        background: var(--primary-green);
+        color: white;
+      }
+
+      /* PROFILE IMAGE */
+      .profile-img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* SOCIAL ICON */
+      .social-icons a {
+        font-size: 22px;
+        color: var(--primary-green);
+        margin: 0 10px;
+        transition: 0.3s;
+      }
+      .social-icons a:hover {
+        color: var(--primary-green-light);
+        transform: scale(1.2);
+      }
+
+      /* ABOUT CARD */
+      .about-card {
+        transition: 0.4s;
+      }
+      .about-card:hover {
+        transform: translateY(-10px);
+      }
+
+      /* ICON BOX */
+      .icon-box {
+        font-size: 30px;
+        color: var(--primary-green);
+        margin-right: 15px;
+      }
+
+      /* FOOTER */
+      .custom-footer {
+        background: linear-gradient(
+          90deg,
+          var(--primary-green),
+          var(--primary-green-light)
+        );
+        color: white;
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark custom-navbar shadow sticky-top"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+          <i class="bi bi-person-circle me-2"></i>Ferdy. M
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#header">Header</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#biodata">Biodata</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portfolio">Portofolio</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HEADER -->
+    <section id="header" class="py-5 bg-white">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <h2 class="fw-bold text-green mb-3">
+              <i class="bi bi-stars me-2"></i>Selamat Datang di Website Saya
+            </h2>
+            <p class="text-muted">
+              Ini adalah contoh header menggunakan Bootstrap 5.3 dengan grid
+              system.
+            </p>
+            <button
+              class="btn btn-green mb-3"
+              data-bs-toggle="modal"
+              data-bs-target="#infoModal"
+            >
+              <i class="bi bi-info-circle me-1"></i>Pelajari Lebih Lanjut
+            </button>
+          </div>
+          <div class="col-md-6 text-center">
+            <img
+              src="https://images.pexels.com/photos/35184839/pexels-photo-35184839/free-photo-of-young-man-working-on-laptop-in-bright-room.jpeg"
+              class="profile-img mb-3"
+              alt="Foto Profil"
+            />
+
+            <div class="social-icons">
+              <a href="https://facebook.com" target="_blank"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="https://linkedin.com" target="_blank"
+                ><i class="bi bi-linkedin"></i
+              ></a>
+              <a href="https://instagram.com" target="_blank"
+                ><i class="bi bi-instagram"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="biodata" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-green">
+            <i class="bi bi-person-vcard me-2"></i>About Me
+          </h2>
+          <p class="text-muted">A brief introduction about myself</p>
+        </div>
+        <div class="row g-4">
+          <!-- Nama Lengkap -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Nama Lengkap</h6>
+                  <p class="mb-0">Ferdy. M</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pendidikan -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Pendidikan</h6>
+                  <p class="mb-0">S1</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pekerjaan -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-briefcase-fill"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Pekerjaan</h6>
+                  <p class="mb-0">Fresh Graduate</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kontak -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Kontak</h6>
+                  <p class="mb-0">ferdy@gmail.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hobi -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-controller"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Hobi</h6>
+                  <p class="mb-0">Playing Games</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alamat -->
+          <div class="col-md-4">
+            <div class="card shadow-sm h-100 about-card">
+              <div class="card-body d-flex align-items-center">
+                <div class="icon-box">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                  <h6 class="text-green mb-1">Alamat</h6>
+                  <p class="mb-0">Lampung</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTOFOLIO -->
+    <section id="portfolio" class="py-5 bg-white">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold text-green">
+            <i class="bi bi-collection-fill me-2"></i>Portofolio
+          </h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <img
+                src="https://dotnextdigital.com/wp-content/uploads/2020/01/Web-Ecommerce-01.jpg.webp"
+                class="card-img-top"
+                alt="Proyek 1"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Proyek 1</h5>
+                <p class="card-text">Deskripsi proyek pertama.</p>
+                <button
+                  class="btn btn-outline-green btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#portfolioModal"
+                >
+                  Detail
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <img
+                src="https://ucarecdn.com/6320962b-d4bf-4cfc-a66c-7972492f77c0/"
+                class="card-img-top"
+                alt="Proyek 2"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Proyek 2</h5>
+                <p class="card-text">Deskripsi proyek kedua.</p>
+                <button
+                  class="btn btn-outline-green btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#portfolioModal"
+                >
+                  Detail
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card shadow h-100">
+              <img
+                src="https://muffingroup.com/blog/wp-content/uploads/2021/07/becof.jpg"
+                class="card-img-top"
+                alt="Proyek 3"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Proyek 3</h5>
+                <p class="card-text">Deskripsi proyek ketiga.</p>
+                <button
+                  class="btn btn-outline-green btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#portfolioModal"
+                >
+                  Detail
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="text-white text-center py-3 mt-5"
+      style="background: linear-gradient(90deg, #0f9d58, #16c172)"
+    >
+      <i class="bi bi-c-circle"></i> 2026 Ferdy M. All Rights Reserved.
+    </footer>
+
+    <!-- MODAL HEADER -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header custom-header">
+            <h5 class="modal-title">Tentang Website</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            Website ini dibuat menggunakan Bootstrap 5.3.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PORTFOLIO -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header custom-header">
+            <h5 class="modal-title">Detail Proyek</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">Ini adalah contoh detail proyek.</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
